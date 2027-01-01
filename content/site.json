@@ -1,9 +1,13 @@
 {
-  "url": "https://www.glownia.ai/",
-  "dateModified": "2026-12-31",
+  "url": "https://glownia.ai/",
+  "dateModified": "2027-01-01",
   "person": {
     "name": "Daniel Glownia",
-    "description": "Daniel Glownia is a machine learning engineer and technical leader in San Diego who builds deep learning systems for large-scale bioinformatics."
+    "description": "Daniel Glownia is a machine learning engineer and technical leader in San Diego who builds deep learning systems for large-scale bioinformatics.",
+    "jobTitle": "Machine Learning Engineer",
+    "education": ["University of Chicago", "DePaul University"],
+    "topics": ["Machine learning", "Deep learning", "Bioinformatics"],
+    "otherProfiles": ["https://medium.com/@dglownia"]
   },
   "profiles": [
     {
