@@ -42,28 +42,6 @@ const renderProfiles = (profiles) =>
     )
     .join('');
 
-// Make one list item for each project. Leave out the sentence if the README has none.
-const renderProjects = (projects) =>
-  projects
-    .map(
-      (project, index) => `
-                <li class="fade-in ${delay(index)}">
-                    <a href="${escapeHtml(project.url)}" ${newTab} class="link-card">
-                        <span class="link-card-icon github">${profileIcons.github}</span>
-                        <div class="link-card-info">
-                            <h3 class="link-card-name">${escapeHtml(project.name)}</h3>${
-                              project.description
-                                ? `
-                            <p class="link-card-desc">${escapeHtml(project.description)}</p>`
-                                : ''
-                            }
-                        </div>
-                        ${arrow}
-                    </a>
-                </li>`,
-    )
-    .join('');
-
 // Make one article for each publication, with a real link for each source.
 const renderPublications = (publications) =>
   publications
@@ -125,7 +103,6 @@ const home = fillMarkers(template, {
   url: escapeHtml(site.url),
   description: escapeHtml(site.person.description),
   profiles: renderProfiles(site.profiles),
-  projects: renderProjects(site.projects),
   publications: renderPublications(site.publications),
 });
 

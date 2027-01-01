@@ -32,12 +32,17 @@ test('each publication has an article, a heading and three links', () => {
   }
 });
 
-test('the profiles and the projects are lists', () => {
-  for (const [name, items] of [['links-grid', site.profiles], ['project-list', site.projects]]) {
-    const list = html.match(new RegExp(`<ul class="${name}">[\\s\\S]*?</ul>`))[0];
-    assert.equal(list.match(/<li /g).length, items.length);
-    for (const item of items) assert.ok(list.includes(`href="${item.url}"`));
-  }
+test('the profiles are a list', () => {
+  const list = html.match(/<ul class="links-grid">[\s\S]*?<\/ul>/)[0];
+  assert.equal(list.match(/<li /g).length, site.profiles.length);
+  for (const profile of site.profiles) assert.ok(list.includes(`href="${profile.url}"`));
+});
+
+test('the page has the four original sections in order', () => {
+  const sections = [...html.matchAll(/<section id="([\w-]+)"/g)].map((match) => match[1]);
+  const nav = [...html.matchAll(/<a href="#([\w-]+)">/g)].map((match) => match[1]);
+  assert.deepEqual(sections, ['intro', 'links', 'publications', 'writing']);
+  assert.deepEqual(nav, sections);
 });
 
 test('the scroll animation does not hide content', () => {
