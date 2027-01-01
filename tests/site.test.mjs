@@ -22,6 +22,12 @@ test('the page has one canonical URL', () => {
   assert.ok(html.includes(`<link rel="canonical" href="${site.url}">`));
 });
 
+test('the site uses one main address', async () => {
+  const files = [html, await read('dist/robots.txt'), await read('dist/sitemap.xml')];
+  assert.equal(site.url, 'https://glownia.ai/');
+  for (const file of files) assert.doesNotMatch(file, /www\.glownia\.ai/);
+});
+
 test('each publication has an article, a heading and three links', () => {
   for (const pub of site.publications) {
     const article = html.match(new RegExp(`<article[^>]*id="pub-${pub.id}"[\\s\\S]*?</article>`))[0];
