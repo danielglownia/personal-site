@@ -29,6 +29,22 @@
       "url": "https://www.linkedin.com/in/daniel-glownia/"
     }
   ],
+  "projects": [
+    {
+      "name": "ai-agent-template",
+      "description": "A template for a report that writes itself: scripts fetch the data, an LLM agent decides what matters, and Git remembers.",
+      "url": "https://github.com/danielglownia/ai-agent-template"
+    },
+    {
+      "name": "rag-pdf-chatbot",
+      "description": "A Streamlit chatbot that uses retrieval-augmented generation (RAG) to read explanation of benefits documents for you.",
+      "url": "https://github.com/danielglownia/rag-pdf-chatbot"
+    },
+    {
+      "name": "Drug-Target-Prediction-PDAC",
+      "url": "https://github.com/danielglownia/Drug-Target-Prediction-PDAC"
+    }
+  ],
   "publications": [
     {
       "id": "teamngs",
