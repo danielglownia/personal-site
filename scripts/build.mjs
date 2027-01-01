@@ -79,6 +79,60 @@ const renderPublications = (publications) =>
     })
     .join('');
 
+// Change a name such as "Orf GS" or "Hackett J Jr" to "G. S. Orf" or "J. Hackett Jr".
+const formatAuthor = (author) => {
+  const parts = author.match(/^(.+?) ([A-Z]+)(?: (\w+))?$/);
+  if (!parts) throw new Error(`Write the author as "Family AB", not "${author}"`);
+  const [, family, initials, suffix] = parts;
+  return [...[...initials].map((initial) => `${initial}.`), family, suffix].filter(Boolean).join(' ');
+};
+
+// Describe the site, the person and the publications as one linked graph.
+const makeHomeGraph = ({ url, person, profiles, publications }) => {
+  const ids = { website: `${url}#website`, profile: `${url}#profile`, person: `${url}#person` };
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebSite', '@id': ids.website, url, name: person.name },
+      {
+        '@type': 'ProfilePage',
+        '@id': ids.profile,
+        url,
+        isPartOf: { '@id': ids.website },
+        mainEntity: { '@id': ids.person },
+      },
+      {
+        '@type': 'Person',
+        '@id': ids.person,
+        name: person.name,
+        url,
+        jobTitle: person.jobTitle,
+        alumniOf: person.education.map((name) => ({ '@type': 'CollegeOrUniversity', name })),
+        knowsAbout: person.topics,
+        sameAs: [...profiles.map((profile) => profile.url), ...person.otherProfiles],
+      },
+      ...publications.map((pub) => ({
+        '@type': 'ScholarlyArticle',
+        '@id': `https://doi.org/${pub.doi}`,
+        headline: pub.title,
+        url: `https://doi.org/${pub.doi}`,
+        sameAs: `https://pubmed.ncbi.nlm.nih.gov/${pub.pmid}/`,
+        datePublished: pub.year,
+        isPartOf: { '@type': 'Periodical', name: pub.journal },
+        author: pub.authors.map((author) =>
+          author === pub.siteAuthor
+            ? { '@type': 'Person', '@id': ids.person, name: person.name }
+            : { '@type': 'Person', name: formatAuthor(author) },
+        ),
+      })),
+    ],
+  };
+};
+
+// Escape each "<", so that text cannot close the script tag.
+const renderJsonLd = (data) =>
+  `<script type="application/ld+json">\n${JSON.stringify(data, null, 2).replaceAll('<', '\\u003c')}\n    </script>`;
+
 // List only the HTML pages that the site has.
 const renderSitemap = (pages) => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -102,6 +156,7 @@ const template = await readFile(path('src/index.html'), 'utf8');
 const home = fillMarkers(template, {
   url: escapeHtml(site.url),
   description: escapeHtml(site.person.description),
+  'json-ld': renderJsonLd(makeHomeGraph(site)),
   profiles: renderProfiles(site.profiles),
   publications: renderPublications(site.publications),
 });

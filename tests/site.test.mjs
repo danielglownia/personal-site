@@ -64,6 +64,71 @@ test('each internal link has a target', () => {
   for (const [, id] of html.matchAll(/href="#([\w-]+)"/g)) assert.ok(html.includes(`id="${id}"`), id);
 });
 
+// Read the JSON-LD and the text that a reader can see.
+const scripts = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+const graph = JSON.parse(scripts[0][1])['@graph'];
+const node = (type) => graph.find((item) => item['@type'] === type);
+const visibleText = html
+  .slice(html.indexOf('<body'))
+  .replace(/<(script|style)[\s\S]*?<\/\1>/g, '')
+  .replace(/<[^>]+>/g, '')
+  .replaceAll('&amp;', '&')
+  .replace(/\s+/g, ' ')
+  .toLowerCase();
+
+test('the JSON-LD is one safe block in the head', () => {
+  assert.equal(scripts.length, 1);
+  assert.ok(html.indexOf('application/ld+json') < html.indexOf('</head>'));
+  assert.doesNotMatch(scripts[0][1], /</);
+  assert.deepEqual(
+    graph.map((item) => item['@type']),
+    ['WebSite', 'ProfilePage', 'Person', 'ScholarlyArticle'],
+  );
+});
+
+test('each JSON-LD reference has a target', () => {
+  const ids = new Set(graph.map((item) => item['@id']));
+  assert.equal(ids.size, graph.length);
+  for (const id of [node('ProfilePage').isPartOf, node('ProfilePage').mainEntity]) {
+    assert.ok(ids.has(id['@id']));
+  }
+});
+
+test('each JSON-LD fact is also on the page', () => {
+  const person = node('Person');
+  const facts = [
+    person.name,
+    person.jobTitle,
+    ...person.alumniOf.map((school) => school.name),
+    ...person.knowsAbout,
+  ];
+  for (const fact of facts) assert.ok(visibleText.includes(fact.toLowerCase()), fact);
+  for (const url of person.sameAs) assert.ok(html.includes(`href="${url}`), url);
+
+  const pub = node('ScholarlyArticle');
+  for (const fact of [pub.headline, pub.isPartOf.name, pub.datePublished]) {
+    assert.ok(visibleText.includes(fact.toLowerCase()), fact);
+  }
+  for (const url of [pub.url, pub.sameAs]) assert.ok(html.includes(`href="${url}"`), url);
+});
+
+test('the JSON-LD lists all 26 authors in the published order', () => {
+  const { author } = node('ScholarlyArticle');
+  assert.equal(author.length, 26);
+  assert.deepEqual(author[10], {
+    '@type': 'Person',
+    '@id': node('Person')['@id'],
+    name: 'Daniel Glownia',
+  });
+  assert.equal(author.filter((item) => item['@id']).length, 1);
+  site.publications[0].authors.forEach((name, index) => {
+    assert.ok(visibleText.includes(name.toLowerCase()), name);
+    assert.ok(author[index].name.includes(name.split(' ')[0]), name);
+  });
+  assert.equal(author[0].name, 'J. Yamaguchi');
+  assert.equal(author[12].name, 'J. Hackett Jr');
+});
+
 test('the crawl files are correct', async () => {
   const robots = await read('dist/robots.txt');
   const sitemap = await read('dist/sitemap.xml');
