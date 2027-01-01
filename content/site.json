@@ -1,0 +1,48 @@
+{
+  "url": "https://www.glownia.ai/",
+  "dateModified": "2026-12-31",
+  "person": {
+    "name": "Daniel Glownia",
+    "description": "Daniel Glownia is a machine learning engineer and technical leader in San Diego who builds deep learning systems for large-scale bioinformatics."
+  },
+  "profiles": [
+    {
+      "id": "github",
+      "name": "GitHub",
+      "description": "Code, repos & contributions",
+      "url": "https://github.com/danielglownia"
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face",
+      "description": "Models & datasets",
+      "url": "https://huggingface.co/dglownia"
+    },
+    {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "description": "Connect with me",
+      "url": "https://www.linkedin.com/in/daniel-glownia/"
+    }
+  ],
+  "publications": [
+    {
+      "id": "teamngs",
+      "role": "Co-Author",
+      "title": "teamNGS Balances Sensitivity for Viruses with Comprehensive Microbial Detection in Clinical Specimens",
+      "journal": "Microorganisms",
+      "year": "2025",
+      "authors": [
+        "Yamaguchi J", "Orf GS", "Malinauskas J", "Mata M", "Weiss SL", "Forberg K", "Meyer TV",
+        "Wiebe PO", "Mowerman I", "Piotrowski SJ", "Glownia D", "Rodgers MA", "Hackett J Jr",
+        "Suputtamongkol Y", "Phoompoung P", "Gomathi S", "Pradeep A", "Solomon SS", "Bbosa N",
+        "Kaleebu P", "Ahouidi AD", "Mboup S", "Sequeira AF", "Tojo A", "Cloherty GA", "Berg MG"
+      ],
+      "siteAuthor": "Glownia D",
+      "abstract": "Probe-based capture represents a highly sensitive and cost-effective approach for overcoming host background and enriching viruses in metagenomic NGS (mNGS) libraries. Using clinical specimens collected globally from patients with fever or respiratory illness, teNGS achieved increased sensitivity with 100–10,000× increases in depth and >50% genome coverage for pathogens with titers ≥ 1000 cp/mL. teamNGS couples target enrichment with standard mNGS into a single sequencing run, improving genome recovery while maintaining comprehensive non-viral microbial detection.",
+      "doi": "10.3390/microorganisms13122854",
+      "pmid": "41472057",
+      "pmcid": "PMC12736096"
+    }
+  ]
+}
